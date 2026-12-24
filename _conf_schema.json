@@ -1,0 +1,120 @@
+{
+  "owner_ids": {
+    "description": "主人 / 次级管理员白名单（平台 sender_id 列表）",
+    "type": "list",
+    "hint": "留空时自动回退到 AstrBot 全局管理员（admins_id）。所有写操作、云盘与 IoT 控制仅允许白名单用户在私聊执行。",
+    "default": []
+  },
+  "allow_group_read_status": {
+    "description": "允许主人在群聊中查看只读状态（服务器/网页/IoT 只读）",
+    "type": "bool",
+    "hint": "默认关闭，避免在群聊泄露服务器负载、站点数据或设备信息。",
+    "default": false
+  },
+  "enable_llm_tools": {
+    "description": "注册自然语言 LLM 工具（支持直接对话和每日定时汇报）",
+    "type": "bool",
+    "hint": "开启后可用自然语言查服务器、测网页、读写收发云盘文件、查看与控制物联网设备，并可接入 active_agent 每日汇报。",
+    "default": true
+  },
+  "server_disk_paths": {
+    "description": "服务器监控：需要检查的磁盘挂载路径",
+    "type": "list",
+    "hint": "Linux/Docker 环境默认监控根目录 '/'，可追加 '/data' 或 '/AstrBot/data'。",
+    "default": ["/"]
+  },
+  "server_log_path": {
+    "description": "服务器监控：异常日志扫描文件路径（可选）",
+    "type": "string",
+    "hint": "留空则自动探测常见 AstrBot 日志路径；填写后可通过 /srv logs 或自然语言检查近期 ERROR/OOM 异常。",
+    "default": "/AstrBot/data/logs/event_loop_watchdog.log"
+  },
+  "monitored_websites": {
+    "description": "网页状态探测：需要定期/按需巡检的 URL 列表",
+    "type": "list",
+    "hint": "支持任意 HTTP/HTTPS 网址，自动检测状态码、响应延迟（ms）与 HTTPS 证书剩余天数。",
+    "default": []
+  },
+  "web_probe_timeout_seconds": {
+    "description": "网页状态探测超时（秒）",
+    "type": "int",
+    "default": 10
+  },
+  "site_bridge_url": {
+    "description": "站点桥接地址（可选，兼容 EterMory /api/v1/bot/**）",
+    "type": "string",
+    "hint": "留空则仅启用通用网页探测；填写内网桥接地址（如 http://host.docker.internal:18179）可启用访问量日报、博客/追番/放映管控与云盘双向收发。",
+    "default": ""
+  },
+  "site_bridge_token": {
+    "description": "站点桥接密钥（HMAC-SHA256，至少 24 位）",
+    "type": "string",
+    "hint": "请使用独立次级管理员密钥，切勿填写网站超级管理员密码。",
+    "default": ""
+  },
+  "site_display_domain": {
+    "description": "云盘临时下载路径展示域名（可选）",
+    "type": "string",
+    "hint": "超出聊天直传大小或受平台限制时，用于拼接 10 分钟一次性提取路径。",
+    "default": "example.com"
+  },
+  "allow_private_pan": {
+    "description": "允许通过 Bot 访问私密云盘目录（private）",
+    "type": "bool",
+    "hint": "私密目录读写始终需要 30 秒一次性确认码。",
+    "default": false
+  },
+  "direct_send_max_mb": {
+    "description": "云盘文件聊天直传上限（MB）",
+    "type": "int",
+    "default": 20
+  },
+  "max_upload_mb": {
+    "description": "通过聊天上传至云盘的单文件上限（MB）",
+    "type": "int",
+    "default": 50
+  },
+  "allow_url_links": {
+    "description": "临时提取提示中包含 https:// 协议头",
+    "type": "bool",
+    "hint": "QQ 官方机器人建议保持关闭，防止触发未加白域名拦截。",
+    "default": false
+  },
+  "iot_driver": {
+    "description": "物联网驱动类型",
+    "type": "string",
+    "options": ["standard", "homeassistant"],
+    "hint": "standard 使用本插件定义的标准 /api/v1/iot/** REST API（见 docs/IOT_API.md）；homeassistant 直连 Home Assistant REST API。",
+    "default": "standard"
+  },
+  "iot_base_url": {
+    "description": "物联网网关 / Home Assistant 地址（可选）",
+    "type": "string",
+    "hint": "如 http://host.docker.internal:18180 或 http://192.168.1.10:8123，留空则关闭 IoT 模块。",
+    "default": ""
+  },
+  "iot_auth_mode": {
+    "description": "物联网网关鉴权方式（standard 驱动生效）",
+    "type": "string",
+    "options": ["hmac", "bearer", "apikey", "none"],
+    "hint": "推荐使用 hmac（与站点桥接一致的 HMAC-SHA256 防重放签名）或 bearer。",
+    "default": "hmac"
+  },
+  "iot_token": {
+    "description": "物联网网关密钥 / Home Assistant 长期访问令牌",
+    "type": "string",
+    "hint": "standard(hmac/bearer/apikey) 或 homeassistant 均在此填写密钥。",
+    "default": ""
+  },
+  "iot_dangerous_actions": {
+    "description": "需要 30 秒二次确认的高危 IoT 动作关键词",
+    "type": "list",
+    "hint": "当设备标记为 dangerous=true 或动作命中此列表时，必须先回复「确认 XXXX」才下发控制指令。",
+    "default": ["unlock", "open_door", "power_cut", "reboot", "factory_reset", "disarm"]
+  },
+  "timeout_seconds": {
+    "description": "桥接与物联网 API 请求超时（秒）",
+    "type": "int",
+    "default": 20
+  }
+}

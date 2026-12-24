@@ -1,0 +1,16 @@
+name: astrbot_plugin_ops_iot_hub
+display_name: Ops & IoT Hub (服务器/网页/云盘/物联网中枢)
+desc: AstrBot 运维与物联网中枢插件：实时读取服务器负载/内存/磁盘/日志，探测任意网页可用性与 TLS 证书到期，支持次级管理员网站与云盘双向收发（EterMory 桥接协议），并提供标准化物联网设备遥测、控制、场景联动与告警 API（兼容自建 ESP32/树莓派网关与 Home Assistant）。
+short_desc: 服务器状态监控 + 网页/云盘桥接 + 标准化物联网控制 API（含 15+ 自然语言 LLM 工具）
+author: ZhuYaobangCN
+version: 1.0.0
+repo: https://github.com/ZhuYaobangCN/astrbot_plugin_ops_iot_hub
+astrbot_version: ">=4.0"
+tags:
+  - 服务器监控
+  - 网站监控
+  - 物联网
+  - IoT
+  - 云盘
+  - HomeAssistant
+  - 每日汇报
